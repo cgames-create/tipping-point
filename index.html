@@ -203,10 +203,10 @@ function catW(topic){ // weight per category: the chosen topic gets about FOCUS 
  const win=FACTS.filter(c=>c.g.includes(topic)).reduce((s,c)=>s+c.w,0),wout=FACTS.filter(c=>!c.g.includes(topic)).reduce((s,c)=>s+c.w,0);
  const k=FOCUS*wout/((1-FOCUS)*win);return c=>c.g.includes(topic)?c.w*k:c.w}
 function pickCat(r,avoid,W){
- const pool=FACTS.filter(c=>!avoid.includes(c.id));const P=pool.length?pool:FACTS;
+ const all=FACTS.filter(c=>W(c)>0),pool=all.filter(c=>!avoid.includes(c.id));const P=pool.length?pool:all;
  let t=P.reduce((s,c)=>s+W(c),0)*r();for(const c of P){t-=W(c);if(t<=0)return c}return P[P.length-1];
 }
-function makeMatch(r,diff,avoid,seen,topic){const W=catW(topic);
+function makeMatch(r,diff,avoid,seen,topic,only){const W0=catW(topic),W=only&&topic&&topic!=='bal'?c=>c.g.includes(topic)?W0(c):0:W0;
  for(let tries=0;tries<300;tries++){
   const c=pickCat(r,tries<200?avoid:[],W);const it=c.it;
   const a=it[Math.floor(r()*it.length)];
@@ -224,7 +224,7 @@ function makeMatch(r,diff,avoid,seen,topic){const W=catW(topic);
 }
 function buildSet(r,diff,n,seen,topic){
  const out=[],used=[];
- for(let i=0;i<n;i++){const m=makeMatch(r,diff,used.slice(-(topic&&topic!=='bal'?3:n>=10?9:4)),seen,topic);out.push(m);used.push(m.c.id);if(seen){seen.add(m.c.id+'|'+m.a[0]);seen.add(m.c.id+'|'+m.b[0])}}
+ for(let i=0;i<n;i++){const m=makeMatch(r,diff,used.slice(-(topic&&topic!=='bal'?3:n>=10?9:4)),seen,topic,i===0||i===n-1);out.push(m);used.push(m.c.id);if(seen){seen.add(m.c.id+'|'+m.a[0]);seen.add(m.c.id+'|'+m.b[0])}}
  return out;
 }
 
