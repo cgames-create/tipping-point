@@ -39,7 +39,7 @@ h1 span{display:block;color:var(--pink);text-shadow:0 3px 0 #9d174d,0 6px 0 #500
 .hud .x{border:0;background:rgba(255,255,255,.12);color:var(--ink);border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}
 .dots{display:flex;gap:4px;justify-content:center;margin:0 0 10px}
 .dots i{width:22px;height:8px;border-radius:4px;background:rgba(255,255,255,.15)}
-.dots i.g{background:var(--green)} .dots i.r{background:var(--red)} .dots i.c{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.dots i.d{background:rgba(255,255,255,.55)}.dots i.g{background:var(--green)} .dots i.r{background:var(--red)} .dots i.c{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .banner{text-align:center;background:linear-gradient(180deg,#ff3e8a,#c2185b);border-radius:14px;padding:8px 10px 9px;box-shadow:0 4px 0 #6d0f35;margin-bottom:8px}
 .banner .t{font-size:22px;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #6d0f35}
 .banner .q{font-size:17px;margin-top:2px}.banner .q b{color:#fff3b0}
@@ -84,6 +84,30 @@ h1 span{display:block;color:var(--pink);text-shadow:0 3px 0 #9d174d,0 6px 0 #500
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:8}
+.sheet{position:fixed;inset:0;background:rgba(10,3,25,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.panel{width:100%;max-width:540px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#2c1159,#1b0838);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.5);border-top:3px solid var(--gold)}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:22px;border:3px solid var(--gold)}}
+.panel h2{margin:0 0 6px;font-size:24px;color:var(--gold)}.panel h3{margin:16px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}.panel p{margin:6px 0;line-height:1.4}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.row>.btn{flex:1}
+.sbtn{background:rgba(255,255,255,.12);color:var(--ink);font-weight:700;font-size:16px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.sbtn.go{background:linear-gradient(180deg,#ffe066,#ffb703);color:#1b0838;box-shadow:0 4px 0 #c08a00}
+.sbtn:disabled{opacity:.5}
+.inp{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink);outline:none}.inp:focus{border-color:var(--cyan)}
+.err{color:#ff8a95;font-size:14px;min-height:0}.err:empty{display:none}
+.dim{opacity:.75;font-size:14px}
+.link{background:none;border:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;border:0;border-radius:10px;padding:9px 0;background:rgba(255,255,255,.1);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.tabs button.on{background:var(--pink);color:#fff}
+.diff.small{margin:4px 0 8px}.diff.small button{padding:7px 0;font-size:14px}
+table.lb{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}table.lb td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700}table.lb td:first-child{width:38px}table.lb .n{text-align:right;color:var(--gold);white-space:nowrap}table.lb tr.me td{background:rgba(255,204,51,.12)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chip{background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}.chip b{color:var(--gold);margin-left:4px}
+.code{font-size:60px;text-align:center;letter-spacing:12px;color:var(--gold);margin:4px 0;text-shadow:0 4px 0 #7a2a00}
+.cover{text-align:center;padding:24px 6px 8px}.cvname{font-size:40px;color:var(--pc);margin-bottom:6px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.verdict.sm{font-size:26px}
+#mstat{text-align:center;margin:14px 6px 0;font-size:15px;opacity:.9}
+#lbrow{background:rgba(0,0,0,.25);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:15px}#lbrow p{margin:0}
+.mode.multi{background:linear-gradient(180deg,#c4b5fd,#a78bfa);box-shadow:0 5px 0 #6d4fd1,0 8px 16px rgba(0,0,0,.4)}
+.mini{display:flex;gap:10px;margin:0 0 14px}.mini .btn{flex:1;font-size:16px;padding:12px}
 @media (max-width:380px){.sym{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,#2de2e6,#138a8d);color:#1b0838;font-size:22px}.card .nm{font-size:13.5px}.card .val{font-size:16px}.card .em{font-size:32px}.stage{height:290px}}
 </style>
 </head>
@@ -96,6 +120,8 @@ h1 span{display:block;color:var(--pink);text-shadow:0 3px 0 #9d174d,0 6px 0 #500
   <div class="diff show" id="diff"><button data-d="easy">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
   <button class="btn mode unl show" data-m="unl"><b>♾️ Unlimited</b><small>10 random matchups. Play forever.</small><span class="st" id="stUnl"></span></button>
   <button class="btn mode chal show" data-m="chal"><b>🔥 Challenge</b><small>Sudden death. One wrong and you're out.</small><span class="st" id="stChal"></span></button>
+  <button class="btn mode multi show" data-m="multi"><b>👥 Multiplayer</b><small>Play friends online or pass one phone around.</small></button>
+  <div class="mini"><button class="btn sbtn" id="bLb">🏆 Leaderboards</button><button class="btn sbtn" id="bName">✏️ <span id="nmLbl">Nickname</span></button></div>
   <p class="note">Each round has a new topic, from countries to stars to snails.<br>One card shows its number. Is the other one higher or lower?</p>
  </section>
 
@@ -108,18 +134,21 @@ h1 span{display:block;color:var(--pink);text-shadow:0 3px 0 #9d174d,0 6px 0 #500
    <div class="pan l" id="panA"><div class="str"></div><div class="plate"></div><div class="card" id="cardA"></div></div>
    <div class="pan r" id="panB"><div class="str"></div><div class="plate"></div><div class="card" id="cardB"></div></div>
   </div>
-    <div id="ask" class="hl"><button class="btn hi show" id="bHi"></button><button class="btn lo show" id="bLo"></button></div>
+    <div id="mstat" class="hide"></div>
+  <div id="ask" class="hl"><button class="btn hi show" id="bHi"></button><button class="btn lo show" id="bLo"></button></div>
   <div id="after" class="hide" style="margin-top:12px"><div class="verdict show" id="verdict"></div><div class="quip" id="quip"></div><button class="btn next show" id="bNext">Next ▶</button></div>
  </section>
 
  <section id="end" class="hide">
   <div class="marquee"><div class="tag show" id="endT" style="margin:0"></div><div class="big show" id="endS"></div><div class="emo" id="endE"></div><div class="note" id="endN" style="margin:0"></div></div>
+  <div id="lbrow" class="hide"></div>
   <button class="btn mode daily show" id="bShare" style="text-align:center"><b>📣 Share</b></button>
   <button class="btn mode unl show" id="bAgain" style="text-align:center"><b>▶ Play again</b></button>
   <button class="btn mode show" id="bHome" style="text-align:center"><b>🏠 Home</b></button>
   <div class="recap" id="recap"></div>
  </section>
 </div>
+<div class="sheet hide" id="sheet"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
 <canvas class="confetti" id="conf"></canvas>
 <script>
@@ -214,7 +243,7 @@ const sTick=()=>tone(1400,.03,'square',.02);
 
 /* ---------- state ---------- */
 let DIFF=store.get('diff','normal'),G=null,busy=false;
-const MODE={daily:'Daily',unl:'Unlimited',chal:'Challenge'};
+const MODE={daily:'Daily',unl:'Unlimited',chal:'Challenge',local:'Pass the phone',online:'Online'};
 const DN={easy:'Easy',normal:'Normal',hard:'Hard'};
 function show(id){['home','game','end'].forEach(s=>$('#'+s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -226,9 +255,11 @@ function home(){
  $('#stDaily').textContent=d?'✓ '+d.score+'/10':'#'+dayNum();
  const u=store.get('unl:'+DIFF,{g:0,t:0});$('#stUnl').textContent=u.g?'avg '+(u.t/u.g).toFixed(1):'';
  const c=store.get('chal:'+DIFF,0);$('#stChal').textContent=c?'best '+c:'';
+ $('#nmLbl').textContent=getName()||'Nickname';
 }
 document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{DIFF=b.dataset.d;store.set('diff',DIFF);home()});
-document.querySelectorAll('#home .mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+document.querySelectorAll('#home .mode').forEach(b=>b.onclick=()=>b.dataset.m==='multi'?multiSheet():start(b.dataset.m));
+$('#bLb').onclick=()=>showBoard();$('#bName').onclick=()=>nameSheet();
 
 function start(m){
  if(m==='daily'){const d=store.get('daily:'+todayKey(),null);if(d){G={mode:'daily',diff:'normal',set:d.set||[],res:d.res,score:d.score,i:10};return end(true)}}
@@ -249,7 +280,8 @@ function valHTML(c,it,v){const n=precNote(it[2]);return `<span>${approx(it[2])}$
 function esc(s){return s.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]))}
 
 function hud(){
- $('#hudL').textContent=MODE[G.mode]+(G.mode==='daily'?' #'+dayNum():' · '+DN[G.diff]);
+ $('#hudL').textContent=(G.mode==='online'?'Online '+G.code:MODE[G.mode])+(G.mode==='daily'?' #'+dayNum():' · '+DN[G.diff]);
+ if(G.multi){$('#hudR').textContent=(G.i+1)+'/10';$('#dots').innerHTML=Array.from({length:10},(_,k)=>`<i class="${k<G.i||(k===G.i&&G.truth[k]!==undefined)?'d':k===G.i?'c':''}"></i>`).join('');return}
  if(G.mode==='chal'){$('#hudR').textContent='🔥 '+G.score;$('#dots').innerHTML=''}
  else{$('#hudR').textContent=(G.i+1)+'/10 · '+G.score+(G.score===1?' pt':' pts');$('#dots').innerHTML=Array.from({length:10},(_,k)=>`<i class="${k<G.res.length?(G.res[k]?'g':'r'):k===G.i?'c':''}"></i>`).join('')}
 }
@@ -261,7 +293,8 @@ function round(){
  $('#cardA').classList.remove('win');$('#cardB').classList.remove('win');
  setTilt(0);$('#stage').classList.add('wobble');
  $('#bHi').textContent='▲ Higher';$('#bLo').textContent='▼ Lower';
- $('#ask').classList.remove('hide');$('#after').classList.add('hide');
+ $('#ask').classList.remove('hide');$('#after').classList.add('hide');$('#bNext').classList.remove('hide');mStatus('');
+ if(G.mode==='local')$('#ask').classList.add('hide');
 }
 function setTilt(deg){
  const beam=$('#beam');beam.style.transform=`rotate(${deg}deg)`;
@@ -269,9 +302,11 @@ function setTilt(deg){
  $('#panA').style.transform=`translateY(${-dy}px)`;$('#panB').style.transform=`translateY(${dy}px)`;
 }
 function guess(up){
- if(busy)return;busy=true;
+ if(G.multi)return mAnswer(up);
+ if(busy)return;busy=true;G.pick=up;runReveal();
+}
+function runReveal(){
  const m=G.set[G.i],c=m.c,va=val(c,m.a[1]),vb=val(c,m.b[1]);
- const right=(vb>va)===up;
  $('#ask').classList.add('hide');
  $('#stage').classList.remove('wobble');
  // count from A's value to B's value
@@ -284,23 +319,25 @@ function guess(up){
   if(c.k)v-=273.15;if(c.f==='year')v=Math.round(v);
   box.innerHTML=valHTML(c,m.b,t<1?v:m.b[1]);
   if(now-lastTick>70&&t<1){sTick();lastTick=now}
-  if(t<1)requestAnimationFrame(step);else reveal(right,va,vb);
+  if(t<1)requestAnimationFrame(step);else reveal(va,vb);
  };
  requestAnimationFrame(step);
 }
 const GOOD=['The scale agrees with you.','Nailed it.','Big brain energy.','Correct! The crowd goes wild.','You have tipped wisely.','Flawless.','Somebody’s been reading.'];
-const BAD=['The scale has spoken. Not in your favor.','Oof. Back to the library.','Bold guess. Wrong, but bold.','The audience gasps.','That one fooled a lot of people.','Even the snail saw that coming.','Physics does not care about your feelings.'];
-function reveal(right,va,vb){
+const QBAD=['The scale has spoken. Not in your favor.','Oof. Back to the library.','Bold guess. Wrong, but bold.','The audience gasps.','That one fooled a lot of people.','Even the snail saw that coming.','Physics does not care about your feelings.'];
+function reveal(va,vb){
  const m=G.set[G.i];
  const lr=Math.abs(Math.log(vb)-Math.log(va))||0;
  let deg=m.c.c==='diff'?Math.min(18,4+Math.abs(vb-va)/25):Math.min(18,5+lr*6);
  // heavier (bigger) side goes down; A is left, B is right
  setTilt(vb>va?deg:-deg);
  (vb>va?$('#cardB'):$('#cardA')).classList.add('win');
+ if(G.multi)return mAfterReveal(vb>va);
+ const right=(vb>va)===G.pick;
  G.res.push(right?1:0);if(right)G.score++;
  remember(m);
  const v=$('#verdict');v.textContent=right?'CORRECT!':'WRONG!';v.className='verdict show '+(right?'g':'r');
- const pool=right?GOOD:BAD;$('#quip').textContent=pool[Math.floor(Math.random()*pool.length)];
+ const pool=right?GOOD:QBAD;$('#quip').textContent=pool[Math.floor(Math.random()*pool.length)];
  right?sDing():sBuzz();if(right&&G.mode==='chal'&&G.score%5===0)confetti(60);
  hud();
  const last=G.mode==='chal'?!right:G.i===9;
@@ -309,11 +346,12 @@ function reveal(right,va,vb){
 }
 $('#bHi').onclick=()=>guess(true);$('#bLo').onclick=()=>guess(false);
 $('#bNext').onclick=()=>{
+ if(G.multi)return mNext();
  const last=G.mode==='chal'?G.res[G.res.length-1]===0:G.i===9;
  if(last)return end(false);
  G.i++;if(G.mode==='chal'&&G.i>=G.set.length)grow();round();
 };
-$('#quit').onclick=()=>{if(G&&G.res.length&&!confirm('Quit this game?'))return;home()};
+$('#quit').onclick=()=>{if(G&&G.multi){if(!confirm('Leave this game?'))return;leaveRoom();return home()}if(G&&G.res.length&&!confirm('Quit this game?'))return;home()};
 
 function end(already){
  show('end');
@@ -334,6 +372,7 @@ function end(already){
   if(G.score>=8&&!already)confetti(G.score===10?160:80);
  }
  $('#bAgain').classList.toggle('hide',G.mode==='daily');
+ $('#lbrow').classList.remove('hide');$('#lbrow').innerHTML='';if(G.mode==='daily'&&already){$('#lbrow').innerHTML='<p><button class="link" id="seeLb">See today\u2019s leaderboard</button></p>';$('#seeLb').onclick=()=>showBoard('daily')}else postScore();
  // recap
  const rows=(G.set||[]).slice(0,G.res.length).map((m,k)=>{
   if(Array.isArray(m)){const c=FACTS.find(x=>x.id===m[0]);if(!c)return'';const a=c.it.find(x=>x[0]===m[1]),b=c.it.find(x=>x[0]===m[2]);if(!a||!b)return'';m={c,a,b}}
@@ -358,6 +397,229 @@ function confetti(n){const cv=$('#conf'),x=cv.getContext('2d');cv.width=innerWid
  let f=0;(function tick(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<120)requestAnimationFrame(tick);else x.clearRect(0,0,cv.width,cv.height)})()}
 
 addEventListener('resize',()=>{if(G&&!$('#game').classList.contains('hide')){const b=$('#beam');const m=/rotate\(([-\d.]+)deg/.exec(b.style.transform);setTilt(m?+m[1]:0)}});
+/* ================= ONLINE: nicknames, leaderboards, multiplayer ================= */
+const FB_CONFIG={apiKey:"AIzaSyDGlbznj8x-Emj2WukLN7Rr64crxBMJPeA",authDomain:"pindrop-24b87.firebaseapp.com",databaseURL:"https://pindrop-24b87-default-rtdb.firebaseio.com",projectId:"pindrop-24b87",storageBucket:"pindrop-24b87.firebasestorage.app",messagingSenderId:"462724731570",appId:"1:462724731570:web:07ce73b345b29320f86fab"};
+const FB_LIB='https://cdn.jsdelivr.net/npm/firebase@13.4.0/';
+let FB=null;
+function fb(){if(FB)return FB;
+ const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('script load failed'));document.head.append(s)});
+ FB=(async()=>{if(!window.firebase){await load(FB_LIB+'firebase-app-compat.js');await Promise.all([load(FB_LIB+'firebase-auth-compat.js'),load(FB_LIB+'firebase-database-compat.js')])}
+  if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);
+  const user=firebase.auth().currentUser||(await firebase.auth().signInAnonymously()).user;
+  return{db:firebase.database(),uid:user.uid,TS:firebase.database.ServerValue.TIMESTAMP}})();
+ FB.catch(()=>{FB=null});return FB}
+/* stay connected only while something online is happening */
+let fbBusy=0,fbOffT=0,roomRef=null;
+const fbOn=()=>{clearTimeout(fbOffT);if(window.firebase&&firebase.apps.length)firebase.database().goOnline()};
+const fbIdle=()=>{clearTimeout(fbOffT);fbOffT=setTimeout(()=>{if(!fbBusy&&!roomRef&&window.firebase&&firebase.apps.length)firebase.database().goOffline()},1500)};
+async function fbRun(fn){const f=await fb();fbOn();fbBusy++;try{return await fn(f)}finally{fbBusy--;if(!fbBusy)fbIdle()}}
+function fbWhy(e){const c=(e&&(e.code||e.message))||String(e);
+ if(/operation-not-allowed|admin-restricted/.test(c))return'Anonymous sign-in is turned off in Firebase.';
+ if(/permission[_-]denied/i.test(c))return'The database rules are blocking it. ('+c+')';
+ if(/network|load|script/i.test(c))return'Check your internet connection.';
+ return'('+c+')'}
+
+/* ---------- nickname (shared with Pindrop: same website, same nickname) ---------- */
+const getName=()=>{try{return localStorage.getItem('pindrop:name')||''}catch(e){return''}};
+const setName=n=>{try{localStorage.setItem('pindrop:name',n)}catch(e){}};
+const claimed=()=>{try{return localStorage.getItem('pindrop:claimed')||''}catch(e){return''}};
+const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,16);
+const BAD=atob('YWNyb3RvbW9waGlsaWEsYW5hbCxhbmlsaW5ndXMsYW51cyxhcGVzaGl0LGFyc2Vob2xlLGFzcyxhc3Nob2xlLGFzc211bmNoLGF1dG9lcm90aWMsYmFiZWxhbmQsYmFuZ2Jyb3MsYmFyZWJhY2ssYmFyZW5ha2VkLGJhc3RhcmQsYmFzdGFyZG8sYmFzdGluYWRvLGJidyxiZHNtLGJlYW5lcixiZWFuZXJzLGJlc3RpYWxpdHksYmltYm9zLGJpcmRsb2NrLGJpdGNoLGJpdGNoZXMsYmxvd2pvYixibHVtcGtpbixib2xsb2Nrcyxib25kYWdlLGJvbmVyLGJvb2IsYm9vYnMsYnVra2FrZSxidWxsZHlrZSxidWxsc2hpdCxidW5naG9sZSxidXN0eSxidXR0LGJ1dHRjaGVla3MsYnV0dGhvbGUsY2FtZ2lybCxjYW1zbHV0LGNhbXdob3JlLGNhcnBldG11bmNoZXIsY2lyY2xlamVyayxjbGl0LGNsaXRvcmlzLGNsdXN0ZXJmdWNrLGNvY2ssY29ja3MsY29wcm9sYWduaWEsY29wcm9waGlsaWEsY29ybmhvbGUsY29vbixjb29ucyxjcmVhbXBpZSxjdW0sY3VtbWluZyxjdW5uaWxpbmd1cyxjdW50LGRhcmtpZSxkYXRlcmFwZSxkZWVwdGhyb2F0LGRlbmRyb3BoaWxpYSxkaWNrLGRpbGRvLGRpbmdsZWJlcnJ5LGRpbmdsZWJlcnJpZXMsZG9nZ2llc3R5bGUsZG9nZ3lzdHlsZSxkb2xjZXR0LGRvbWluYXRpb24sZG9taW5hdHJpeCxkb21tZXMsZHZkYSxlY2NoaSxlamFjdWxhdGlvbixlcm90aWMsZXJvdGlzbSxlc2NvcnQsZXVudWNoLGZhZ2dvdCxmZWNhbCxmZWxjaCxmZWxsYXRpbyxmZWx0Y2gsZmVtZG9tLGZpZ2dpbmcsZmluZ2VyYmFuZyxmaW5nZXJpbmcsZmlzdGluZyxmb290am9iLGZyb3R0aW5nLGZ1Y2ssZnVja2VkLGZ1Y2tpbixmdWNraW5nLGZ1Y2t0YXJkcyxmdWRnZXBhY2tlcixmdXRhbmFyaSxnZW5pdGFscyxnb2F0Y3gsZ29hdHNlLGdva2t1bixnb29kcG9vcCxnb3JlZ2FzbSxncm9wZSxnc3BvdCxndXJvLGhhbmRqb2IsaGFyZGNvcmUsaGVudGFpLGhvbW9lcm90aWMsaG9ua2V5LGhvb2tlcixodW1waW5nLGluY2VzdCxpbnRlcmNvdXJzZSxqYWlsYmFpdCxqaWdhYm9vLGppZ2dhYm9vLGppZ2dlcmJvbyxqaXp6LGp1Z2dzLGtpa2Usa2luYmFrdSxraW5rc3RlcixraW5reSxrbm9iYmluZyxsb2xpdGEsbG92ZW1ha2luZyxtYXN0dXJiYXRlLG1pbGYsbW90aGVyZnVja2VyLG11ZmZkaXZpbmcsbmFtYmxhLG5hd2FzaGksbmVncm8sbmVvbmF6aSxuaWdnYSxuaWdnZXIsbmltcGhvbWFuaWEsbmlwcGxlLG5pcHBsZXMsbnVkZSxudWRpdHksbnltcGhvLG55bXBob21hbmlhLG9jdG9wdXNzeSxvbW9yYXNoaSxvcmdhc20sb3JneSxwYWVkb3BoaWxlLHBha2kscGFudGllcyxwYW50eSxwZWRvYmVhcixwZWRvcGhpbGUscGVnZ2luZyxwZW5pcyxwaXNzaW5nLHBpc3NwaWcscGxheWJveSxwb255cGxheSxwb29mLHBvb24scG9vbnRhbmcscHVuYW55LHBvb3BjaHV0ZSxwb3JuLHBvcm5vLHBvcm5vZ3JhcGh5LHB0aGMscHViZXMscHVzc3kscXVlYWYscXVlZWYscXVpbSxyYWdoZWFkLHJhcGUscmFwaW5nLHJhcGlzdCxyZWN0dW0scmltam9iLHJpbW1pbmcsc2FkaXNtLHNhbnRvcnVtLHNjYXQsc2NobG9uZyxzY2lzc29yaW5nLHNlbWVuLHNleCxzZXhvLHNleHksc2hlbWFsZSxzaGliYXJpLHNoaXQsc2hpdGJsaW1wLHNoaXR0eSxzaG90YSxzaHJpbXBpbmcsc2tlZXQsc2xhbnRleWUsc2x1dCxzbXV0LHNuYXRjaCxzbm93YmFsbGluZyxzb2RvbWl6ZSxzb2RvbXksc3BpYyxzcGxvb2dlLHNwb29nZSxzcHVuayxzdHJhcG9uLHN0cmFwcGFkbyxzdWNrLHN1Y2tzLHN3YXN0aWthLHN3aW5nZXIsdGhyZWVzb21lLHRocm9hdGluZyx0aXQsdGl0cyx0aXR0aWVzLHRpdHR5LHRvcGxlc3MsdG9zc2VyLHRvd2VsaGVhZCx0cmFubnksdHJpYmFkaXNtLHR1YmdpcmwsdHVzaHksdHdhdCx0d2luayx0d2lua2llLHVuZHJlc3NpbmcsdXBza2lydCx1cm9waGlsaWEsdmFnaW5hLHZpYnJhdG9yLHZvcmFyZXBoaWxpYSx2b3lldXIsdnVsdmEsd2Fuayx3ZXRiYWNrLHh4eCx5YW9pLHlpZmZ5LHpvb3BoaWxpYQ==').split(',')
+;
+const deLeet=t=>t.toLowerCase().replace(/[0@4]/g,m=>({'0':'o','@':'a','4':'a'}[m])).replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/8/g,'b').replace(/9/g,'g');
+function nameProblem(n){if(!n)return'Type a nickname first.';if(n.length<2)return'Nicknames need at least 2 characters.';
+ const OKW=/dickens|dickson|dickinson|hancock|peacock|babcock|hitchcock|cockpit|cocktail|scunthorpe|sussex|essex|cassidy|assassin|classic|shitake|therapist|analyst|canal|titan|title|button|sextant|sextet|cucumber|document|circumstance|shell|scrap|grape|drape|matsui/g;
+ const flat=deLeet(n).replace(/[^a-z]/g,'').replace(OKW,''),squash=flat.replace(/(.)\1+/g,'$1'),words=deLeet(n).split(/[^a-z]+/);
+ const vars=[flat,squash,flat.replace(/v/g,'u'),squash.replace(/v/g,'u')];
+ if(BAD.some(w=>(w.length>=4&&vars.some(v=>v.includes(w)))||vars.includes(w)||words.includes(w)))return'Please pick a different nickname.';return''}
+const nameKey=n=>n.toLowerCase().replace(/[.#$\[\]\/\s]/g,'_');
+async function claimName(n){return fbRun(async({db,uid})=>{const k=nameKey(n);
+ const r=await db.ref('names/'+k).transaction(v=>v===null||v===uid?uid:undefined);if(!r.committed)return false;
+ const old=claimed();if(old&&nameKey(old)!==k)db.ref('names/'+nameKey(old)).transaction(v=>v===uid?null:undefined).catch(()=>{});
+ setName(n);try{localStorage.setItem('pindrop:claimed',n)}catch(e){}return true})}
+async function pickName(raw,errEl){const n=cleanName(raw),bad=nameProblem(n);if(bad){errEl.textContent=bad;return null}
+ if(n===claimed()){setName(n);errEl.textContent='';return n}
+ errEl.textContent='Checking…';try{if(await claimName(n)){errEl.textContent='';return n}errEl.textContent=`"${n}" is taken. Try another nickname.`;return null}
+ catch(e){errEl.textContent='Couldn\'t check the nickname. '+fbWhy(e);return null}}
+const INP='class="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+
+/* ---------- sheet (pop-up) ---------- */
+function openSheet(html){$('#panel').innerHTML=html;$('#sheet').classList.remove('hide')}
+function closeSheet(){$('#sheet').classList.add('hide')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!$('#sheet').dataset.lock)closeSheet()});
+
+function nameSheet(after){
+ openSheet(`<h2 class="show">Your nickname</h2><p>Shown on leaderboards and in online games. Same nickname as Pindrop.</p><input ${INP} id="nm" maxlength="16" value="${esc(getName())}" placeholder="Nickname"><p class="err" id="nmerr"></p><div class="row"><button class="btn sbtn go" id="nmok">Save</button><button class="btn sbtn" id="cl">Cancel</button></div>`);
+ $('#cl').onclick=closeSheet;$('#nmok').onclick=async()=>{const n=await pickName($('#nm').value,$('#nmerr'));if(!n)return;closeSheet();home();if(after)after()}}
+
+/* ---------- leaderboards ---------- */
+const lbPath=(m,d)=>m==='daily'?'tp/daily/'+todayKey():`tp/${d}/${m}`;
+async function postScore(){
+ if(!G||G.multi||G.posted||!['daily','unl','chal'].includes(G.mode))return;
+ const el=$('#lbrow');if(!getName()){lbAsk();return}
+ G.posted=true;const name=getName(),mode=G.mode,diff=G.diff,score=G.score;
+ el.innerHTML='<p class="dim">Posting to the leaderboard…</p>';
+ try{await fbRun(async({db,uid,TS})=>{
+   if(claimed()!==name&&!(await claimName(name))){G.posted=false;setName('');return lbAsk(`"${name}" is already taken. Pick another nickname.`)}
+   if(mode==='daily')await db.ref(lbPath('daily')+'/'+uid).set({name,score,t:TS});
+   if(mode==='unl')await db.ref(lbPath('unl',diff)+'/'+uid).transaction(v=>({name,games:((v&&v.games)||0)+1,total:((v&&v.total)||0)+score}));
+   if(mode==='chal')await db.ref(lbPath('chal',diff)+'/'+uid).transaction(v=>({name,best:Math.max((v&&v.best)||0,score)}));
+   el.innerHTML=`<p>🏆 Posted as <b>${esc(name)}</b>. <button class="link" id="seeLb">See the leaderboard</button></p>`;$('#seeLb').onclick=()=>showBoard(mode,diff)})}
+ catch(e){G.posted=false;el.innerHTML=`<p class="err">Couldn't reach the leaderboard. ${esc(fbWhy(e))}</p><button class="btn sbtn" id="lbRetry">Try again</button>`;$('#lbRetry').onclick=postScore}}
+function lbAsk(msg){const el=$('#lbrow');
+ el.innerHTML=`<p><b>🏆 Put your score on the leaderboard</b></p><div class="row" style="margin:6px 0 0"><input ${INP} id="nm2" maxlength="16" placeholder="Your nickname" style="flex:1;min-width:0"><button class="btn sbtn go" id="nmok2">Post</button></div><p class="err" id="nmerr2">${esc(msg||'')}</p>`;
+ $('#nmok2').onclick=async()=>{const n=await pickName($('#nm2').value,$('#nmerr2'));if(n)postScore()}}
+let lbTab='daily',lbDiff=null;
+async function showBoard(tab,d){if(tab)lbTab=tab;if(d)lbDiff=d;if(!lbDiff)lbDiff=DIFF;
+ const head=`<h2 class="show">🏆 Leaderboards</h2><div class="tabs">${[['daily','Daily'],['unl','Unlimited'],['chal','Challenge']].map(([k,t])=>`<button data-t="${k}" class="${k===lbTab?'on':''}">${t}</button>`).join('')}</div>${lbTab==='daily'?'':`<div class="diff small" id="lbd">${['easy','normal','hard'].map(k=>`<button data-d="${k}" class="${k===lbDiff?'on':''}">${DN[k]}</button>`).join('')}</div>`}`;
+ const foot=`<div class="row"><button class="btn sbtn" id="chg">${getName()?'Nickname: '+esc(getName()):'Set nickname'}</button><button class="btn sbtn go" id="cl">Close</button></div>`;
+ const paint=body=>{openSheet(head+body+foot);document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showBoard(b.dataset.t));document.querySelectorAll('#lbd button').forEach(b=>b.onclick=()=>showBoard(null,b.dataset.d));$('#cl').onclick=closeSheet;$('#chg').onclick=()=>nameSheet(()=>showBoard())};
+ paint('<p class="dim">Loading…</p>');
+ try{await fbRun(async({db,uid})=>{let rows=[],note='';
+   const v=(await db.ref(lbPath(lbTab,lbDiff)).once('value')).val()||{};
+   if(lbTab==='daily'){rows=Object.entries(v).map(([u,x])=>({u,name:x.name,val:x.score,t:x.t||0,txt:x.score+'/10'})).sort((a,b)=>b.val-a.val||a.t-b.t);note=`Today's Daily #${dayNum()}. One try each.`}
+   if(lbTab==='unl'){rows=Object.entries(v).map(([u,x])=>({u,name:x.name,val:x.total/x.games,g:x.games})).sort((a,b)=>b.val-a.val||b.g-a.g).map(x=>({...x,txt:`${x.val.toFixed(1)} avg · ${x.g} game${x.g===1?'':'s'}`}));note='Best average score per game (out of 10).'}
+   if(lbTab==='chal'){rows=Object.entries(v).map(([u,x])=>({u,name:x.name,val:x.best,txt:'🔥 '+x.best})).sort((a,b)=>b.val-a.val);note='Longest streak in a row.'}
+   paint(`<p class="dim">${esc(note)}</p>`+(rows.length?`<table class="lb">${rows.slice(0,50).map((r,i)=>`<tr class="${r.u===uid?'me':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${esc(r.name)}${r.u===uid?' (you)':''}</td><td class="n">${esc(r.txt)}</td></tr>`).join('')}</table>`:'<p>No scores yet. Be the first!</p>'))})}
+ catch(e){paint(`<p class="err">Couldn't load the leaderboard. ${esc(fbWhy(e))}</p>`)}}
+
+/* ---------- multiplayer ---------- */
+const PCOL=['#ff5b4a','#3fa7ff','#36e27a','#ff3e8a','#a78bfa','#ff9f1c','#2de2e6','#ffcc33'];
+function multiSheet(){
+ openSheet(`<h2 class="show">👥 Multiplayer</h2><p>Everyone gets the same 10 matchups. Most right answers wins.</p>
+  <button class="btn mode unl show" id="mOn" style="text-align:left"><b>🌐 Online</b><small>Each player on their own phone. Share a code.</small></button>
+  <button class="btn mode chal show" id="mLoc" style="text-align:left"><b>📱 Pass the phone</b><small>2–8 players take turns on this device.</small></button>
+  <p class="dim" style="text-align:center">Difficulty: <b>${DN[DIFF]}</b> (change it on the home screen)</p>
+  <div class="row"><button class="btn sbtn" id="cl">Cancel</button></div>`);
+ $('#cl').onclick=closeSheet;$('#mOn').onclick=()=>onlineSheet();$('#mLoc').onclick=localSheet}
+
+/* -- pass the phone -- */
+function localSheet(){let list;try{list=JSON.parse(localStorage.getItem('tp:local'))||[]}catch(e){list=[]}
+ if(list.length<2)list=[getName()||'Player 1','Player 2'];
+ const draw=()=>{openSheet(`<h2 class="show">📱 Pass the phone</h2><p>Add 2–8 players. Each answer stays hidden until everyone has picked.</p>
+   <div id="pl">${list.map((n,i)=>`<div class="row" style="margin:6px 0"><i class="dot" style="background:${PCOL[i]}"></i><input ${INP} data-i="${i}" maxlength="16" value="${esc(n)}" style="flex:1;min-width:0">${list.length>2?`<button class="btn sbtn" data-x="${i}" aria-label="Remove" style="width:auto;padding:10px 14px">✕</button>`:''}</div>`).join('')}</div>
+   <p class="err" id="plerr"></p>
+   <div class="row">${list.length<8?'<button class="btn sbtn" id="addP">+ Add player</button>':''}<button class="btn sbtn go" id="goL">Start</button></div><div class="row"><button class="btn sbtn" id="cl">Cancel</button></div>`);
+  document.querySelectorAll('#pl input').forEach(x=>x.oninput=()=>list[+x.dataset.i]=x.value);
+  document.querySelectorAll('#pl [data-x]').forEach(x=>x.onclick=()=>{list.splice(+x.dataset.x,1);draw()});
+  $('#addP')&&($('#addP').onclick=()=>{list.push('Player '+(list.length+1));draw()});$('#cl').onclick=closeSheet;
+  $('#goL').onclick=()=>{const bi=list.findIndex(n=>cleanName(n)&&nameProblem(cleanName(n)));if(bi>=0){$('#plerr').textContent=`Please pick a different name for player ${bi+1}.`;return}
+   const ps=list.map((n,i)=>({id:'p'+i,name:cleanName(n)||'Player '+(i+1),color:PCOL[i]}));try{localStorage.setItem('tp:local',JSON.stringify(ps.map(p=>p.name)))}catch(e){}
+   closeSheet();startLocal(ps)}};
+ draw()}
+function startLocal(ps){G={mode:'local',multi:true,diff:DIFF,set:buildSet(rnd,DIFF,10,null),i:0,res:[],score:0,players:ps,ans:[{}],truth:[],turn:0};show('game');round();localTurn()}
+function localTurn(){const p=G.players[G.turn];
+ $('#sheet').dataset.lock='1';
+ openSheet(`<div class="cover" style="--pc:${p.color}"><div class="cvname show">${esc(p.name)}</div><p>${G.turn===0&&G.i===0?'Everyone else, look away!':'Your turn. No peeking at the other answers!'}</p><button class="btn mode daily show" id="cvgo" style="text-align:center"><b>I'm ${esc(p.name)}, let's go</b></button></div>`);
+ $('#cvgo').onclick=()=>{delete $('#sheet').dataset.lock;closeSheet();busy=false;$('#ask').classList.remove('hide');mStatus(`<span class="dot" style="background:${p.color}"></span> <b>${esc(p.name)}</b>, it's your pick`)}}
+
+/* -- shared multiplayer pieces -- */
+function mStatus(h){$('#mstat').innerHTML=h;$('#mstat').classList.toggle('hide',!h)}
+function mAnswer(up){
+ if(busy)return;busy=true;$('#ask').classList.add('hide');
+ if(G.mode==='local'){G.ans[G.i][G.players[G.turn].id]=up;if(G.turn<G.players.length-1){G.turn++;mStatus('');localTurn()}else{mStatus('');runReveal()}return}
+ G.myAns=up;mStatus('Locked in! Waiting for the others…');
+ fb().then(({db})=>db.ref(`tprooms/${G.code}/ans/${G.i}/${G.uid}`).set(up)).catch(()=>{});
+ if(room)onRoom(room)}
+const mScores=()=>G.players.map(p=>({...p,s:G.ans.reduce((t,a,k)=>t+(k<G.truth.length&&a&&a[p.id]===G.truth[k]?1:0),0)}));
+function mAfterReveal(truthUp){
+ G.truth[G.i]=truthUp;const a=G.ans[G.i]||{};
+ const ps=G.players.filter(p=>a[p.id]!==undefined||G.mode==='local'||p.on!==false);
+ const right=ps.filter(p=>a[p.id]===truthUp);
+ const v=$('#verdict');
+ if(G.mode==='online'&&a[G.uid]!==undefined){const ok=a[G.uid]===truthUp;v.textContent=ok?'CORRECT!':'WRONG!';v.className='verdict show '+(ok?'g':'r');ok?sDing():sBuzz()}
+ else{v.textContent=right.length===ps.length?'EVERYONE GOT IT!':right.length?right.length+' of '+ps.length+' got it':'NOBODY GOT IT!';v.className='verdict show sm '+(right.length*2>=ps.length?'g':'r');right.length*2>=ps.length?sDing():sBuzz()}
+ const sc=mScores();
+ $('#quip').innerHTML=`<div class="chips">${ps.map(p=>{const s=sc.find(x=>x.id===p.id).s,x=a[p.id];return`<span class="chip"><i class="dot" style="background:${p.color}"></i>${esc(p.name)} ${x===undefined?'–':x===truthUp?'✅':'❌'} <b>${s}</b></span>`}).join('')}</div>`;
+ const host=G.mode==='local'||G.isHost;
+ $('#bNext').classList.toggle('hide',!host);
+ $('#bNext').textContent=G.i===9?'Final scores ▶':'Next ▶';
+ mStatus(host?'':'Waiting for the host to continue…');
+ hud();setTimeout(()=>$('#after').classList.remove('hide'),350)}
+function mNext(){
+ if(G.mode==='local'){if(G.i===9)return mResults();G.i++;G.ans[G.i]={};G.turn=0;round();localTurn();return}
+ if(!G.isHost)return;fb().then(({db})=>db.ref('tprooms/'+G.code).update(G.i===9?{state:'done'}:{round:G.i+1}))}
+function mResults(){const t=mScores().sort((a,b)=>b.s-a.s),again=G.mode==='local'||G.isHost;
+ const tie=t.length>1&&t[0].s===t[1].s;
+ $('#sheet').dataset.lock='1';
+ openSheet(`<h2 class="show" style="text-align:center">${tie?'It’s a tie!':esc(t[0].name)+' wins!'}</h2><div class="big show">${t[0].s}/10</div>
+  <table class="lb">${t.map((p,i)=>`<tr class="${p.id===G.uid?'me':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td><i class="dot" style="background:${p.color}"></i> ${esc(p.name)}</td><td class="n">${p.s}/10</td></tr>`).join('')}</table>
+  <div class="row">${again?'<button class="btn sbtn go" id="mAgain">Play again</button>':'<p class="dim">Waiting for the host to start another game…</p>'}<button class="btn sbtn" id="mLeave">Leave</button></div>`);
+ if(t[0].s>=7)confetti(100);
+ $('#mAgain')&&($('#mAgain').onclick=()=>{delete $('#sheet').dataset.lock;closeSheet();G.mode==='local'?startLocal(G.players):hostAgain()});
+ $('#mLeave').onclick=()=>{delete $('#sheet').dataset.lock;closeSheet();leaveRoom();home()}}
+
+/* -- online rooms -- */
+let room=null,presence=null;
+const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function onlineSheet(code,msg){
+ openSheet(`<h2 class="show">🌐 Online game</h2>
+  <label class="dim">Your nickname</label><input ${INP} id="nm" maxlength="16" value="${esc(getName())}" placeholder="Nickname"><p class="err" id="nmerr"></p>
+  <h3>Join a friend's game</h3><div class="row" style="margin:0"><input ${INP} id="cd" maxlength="4" value="${esc(code||'')}" placeholder="CODE" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center"><button class="btn sbtn go" id="join" style="width:auto;padding:12px 22px">Join</button></div>
+  <h3>Or start a new one</h3><button class="btn sbtn go" id="create">Create game</button>
+  ${msg?`<p class="err">${esc(msg)}</p>`:''}<div class="row"><button class="btn sbtn" id="cl">Cancel</button></div>`);
+ $('#cl').onclick=closeSheet;
+ const nameOk=async()=>!!(await pickName($('#nm').value,$('#nmerr')));
+ $('#create').onclick=async()=>{if(!(await nameOk()))return;$('#create').disabled=true;$('#create').textContent='Creating…';try{await createRoom()}catch(e){onlineSheet('','Couldn\'t create a game. '+fbWhy(e))}};
+ $('#join').onclick=async()=>{if(!(await nameOk()))return;const c=$('#cd').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c))return onlineSheet(c,'Codes are 4 letters or numbers.');$('#join').disabled=true;try{const m=await joinRoom(c);if(m)onlineSheet(c,m)}catch(e){onlineSheet(c,'Couldn\'t join. '+fbWhy(e))}}}
+const newSeed=code=>'room-'+code+'-'+Math.floor(rnd()*1e9);
+async function createRoom(){const{db,uid}=await fb();fbOn();let code;
+ for(let i=0;i<8;i++){code=Array.from({length:4},()=>CODECH[Math.floor(rnd()*CODECH.length)]).join('');
+  const r=await db.ref('tprooms/'+code).transaction(v=>v&&v.state!=='done'&&Date.now()-(v.created||0)<864e5?undefined:{host:uid,created:Date.now(),state:'lobby',round:0,diff:DIFF,seed:newSeed(code)});
+  if(r.committed)break;code=null}
+ if(!code){fbIdle();throw new Error('no free code')}return enterRoom(code)}
+async function joinRoom(code){const{db,uid}=await fb();fbOn();const v=(await db.ref('tprooms/'+code).once('value')).val();
+ const mine=v&&v.players&&v.players[uid];
+ if(!v){fbIdle();return'No game with that code. Check it and try again.'}
+ if(v.state!=='lobby'&&!mine){fbIdle();return'That game has already started.'}
+ if(v.players&&Object.keys(v.players).length>=8&&!mine){fbIdle();return'That game is full (8 players).'}
+ return enterRoom(code)}
+async function enterRoom(code){const{db,uid,TS}=await fb();leaveRoom();fbOn();
+ roomRef=db.ref('tprooms/'+code);const me=roomRef.child('players/'+uid);
+ const used=Object.values((await roomRef.child('players').once('value')).val()||{}).map(p=>p.color);
+ await me.update({name:getName(),color:PCOL.find(c=>!used.includes(c))||PCOL[0],j:TS,on:true});
+ const conn=db.ref('.info/connected'),onConn=s=>{if(s.val()===true&&roomRef){me.child('on').onDisconnect().set(false);me.child('on').set(true)}};
+ conn.on('value',onConn);presence={conn,onConn,me};
+ G={mode:'online',multi:true,code,uid,phase:'lobby',i:-1,res:[],score:0,players:[],ans:[],truth:[]};
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ roomRef.on('value',s=>onRoom(s.val()))}
+function leaveRoom(){if(presence){presence.conn.off('value',presence.onConn);presence=null}
+ if(roomRef){roomRef.off();if(G&&G.uid)roomRef.child('players/'+G.uid+'/on').set(false);roomRef=null;fbIdle()}room=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&presence&&roomRef)presence.me.child('on').set(true)});
+function onRoom(v){if(!G||G.mode!=='online')return;
+ if(!v){leaveRoom();closeSheet();home();return toast('That game has ended.')}
+ room=v;
+ const ps=Object.entries(v.players||{}).map(([id,p])=>({id,...p})).sort((a,b)=>(a.j||0)-(b.j||0));
+ const on=ps.filter(p=>p.on!==false);G.players=ps;G.isHost=((on.find(p=>p.id===v.host)||on[0]||{}).id)===G.uid;G.diff=v.diff||'normal';
+ G.ans=Array.from({length:10},(_,k)=>(v.ans&&v.ans[k])||{});
+ if(G.seed!==v.seed){G.seed=v.seed;G.set=buildSet(seeded(v.seed),G.diff,10,null);G.truth=G.set.map(m=>val(m.c,m.b[1])>val(m.c,m.a[1]))}
+ if(v.state==='lobby'){G.phase='lobby';G.i=-1;return lobbySheet()}
+ if(v.state==='done'){if(G.phase!=='done'){G.phase='done';G.i=9;mResults()}return}
+ // playing
+ if(G.phase!=='play'||G.i!==v.round){G.phase='play';G.i=v.round;G.revealed=false;delete $('#sheet').dataset.lock;closeSheet();show('game');round();
+  const mine=G.ans[G.i][G.uid];busy=mine!==undefined;$('#ask').classList.toggle('hide',busy)}
+ if(!G.revealed){const a=G.ans[G.i],act=on.filter(p=>p.id in a||p.on!==false),done=act.filter(p=>a[p.id]!==undefined).length;
+  if(done>=act.length&&act.length||(v.rv&&v.rv[G.i])){G.revealed=true;busy=true;$('#ask').classList.add('hide');mStatus('');runReveal()}
+  else if(a[G.uid]!==undefined)mStatus(`Locked in! Waiting for the others… (${done}/${act.length})${G.isHost?' <button class="link" id="force">Reveal now</button>':''}`),$('#force')&&($('#force').onclick=()=>roomRef.child('rv/'+G.i).set(true));
+  else mStatus(`${done}/${act.length} have answered`)}
+ else if(!$('#after').classList.contains('hide')){$('#bNext').classList.toggle('hide',!G.isHost);mStatus(G.isHost?'':'Waiting for the host to continue…')}}
+function lobbySheet(){if(!room)return;const link=SITE+'#join-'+G.code;$('#sheet').dataset.lock='1';
+ const ps=G.players.filter(p=>p.on!==false);
+ openSheet(`<h2 class="show" style="text-align:center">Game code</h2><div class="code show">${esc(G.code)}</div>
+  <p style="text-align:center" class="dim">Friends tap Multiplayer → Online and type this code, or open your invite link.</p>
+  <button class="btn sbtn" id="inv">📨 Share invite</button>
+  <h3>Players (${ps.length}/8)</h3><div class="chips">${ps.map(p=>`<span class="chip"><i class="dot" style="background:${p.color}"></i>${esc(p.name)}${p.id===room.host?' 👑':''}</span>`).join('')}</div>
+  ${G.isHost?`<h3>Difficulty</h3><div class="diff small" id="rd">${['easy','normal','hard'].map(k=>`<button data-d="${k}" class="${k===G.diff?'on':''}">${DN[k]}</button>`).join('')}</div><button class="btn sbtn go" id="rstart" ${ps.length<2?'disabled':''}>${ps.length<2?'Waiting for players…':'Start game'}</button>`:`<p class="dim" style="text-align:center">Difficulty: <b>${DN[G.diff]}</b>. Waiting for the host to start…</p>`}
+  <div class="row"><button class="btn sbtn" id="rleave">Leave</button></div>`);
+ $('#inv').onclick=async()=>{const t=`Play Tipping Point with me! Code ${G.code}\n${link}`;try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Invite copied!')}catch(e){prompt('Copy this:',t)}};
+ document.querySelectorAll('#rd button').forEach(b=>b.onclick=()=>roomRef.update({diff:b.dataset.d,seed:newSeed(G.code)}));
+ $('#rstart')&&($('#rstart').onclick=()=>roomRef.update({state:'play',round:0,ans:null,rv:null}));
+ $('#rleave').onclick=()=>{delete $('#sheet').dataset.lock;closeSheet();leaveRoom();home()}}
+function hostAgain(){roomRef.update({state:'lobby',round:0,ans:null,rv:null,seed:newSeed(G.code),diff:DIFF})}
+
+/* open an invite link: #join-ABCD */
+(function(){const m=/^#join-([A-Z0-9]{4})$/i.exec(location.hash);if(m)setTimeout(()=>onlineSheet(m[1].toUpperCase()),50)})();
+
 home();
 </script>
 </body>
